@@ -1,4 +1,3 @@
-
 from sklearn import datasets
 from sklearn.model_selection import train_test_split
 from sklearn import svm
@@ -38,10 +37,19 @@ sc.fit(data)
 scaleData = sc.transform(data)
 
 print(scaleData)
-
+print(scaleData.shape)
 obj  = PCA(n_components= 2)
 obj.fit(scaleData)
 newData = obj.transform(scaleData)
-print(scaleData.shape())
 
-print(newData.shape())
+print(newData.shape)
+
+plt.figure(figsize= (10,10))
+
+plt.scatter(newData[:,0],newData[:,1],c =cancerDict['target']) 
+
+plt.xlabel('FirstPrincipleComponent')
+
+plt.ylabel('SecondPrincipleComponent')
+
+plt.show()
